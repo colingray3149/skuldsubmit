@@ -1,0 +1,65 @@
+FoamFile
+{
+    format      ascii;
+    class       dictionary;
+    location    "system";
+    object      blockMeshDict;
+}
+
+convertToMeters 1;
+
+vertices
+(
+    (0            0          0)
+    ({{x_wall}}   0          0)
+    (4            0          0)
+    (0            {{height}} 0)
+    ({{x_wall}}   {{height}} 0)
+    (4            {{height}} 0)
+    (0            0          {{dx}})
+    ({{x_wall}}   0          {{dx}})
+    (4            0          {{dx}})
+    (0            {{height}} {{dx}})
+    ({{x_wall}}   {{height}} {{dx}})
+    (4            {{height}} {{dx}})
+);
+
+blocks
+(
+    hex (0 1 4 3 6 7 10 9)  ({{nx_inflow}} {{ny}} 1) simpleGrading (1 1 1)
+    hex (1 2 5 4 7 8 11 10) ({{nx_wall}} {{ny}} 1) simpleGrading (1 1 1)
+);
+
+boundary
+(
+    inlet
+    {
+        type patch;
+        faces ((0 6 9 3));
+    }
+    bottomInflow
+    {
+        type patch;
+        faces ((0 1 7 6));
+    }
+    wall
+    {
+        type symmetryPlane;
+        faces ((1 2 8 7));
+    }
+    outlet
+    {
+        type patch;
+        faces ((2 5 11 8));
+    }
+    top
+    {
+        type patch;
+        faces ((3 9 10 4) (4 10 11 5));
+    }
+    frontAndBack
+    {
+        type empty;
+        faces ((0 3 4 1) (1 4 5 2) (6 7 10 9) (7 8 11 10));
+    }
+);

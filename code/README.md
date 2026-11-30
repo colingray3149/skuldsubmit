@@ -18,7 +18,8 @@ The rest are the scripts and case files that produced the data; they need the pr
 | `openfoam/znd-2h2-o2-7ar-n5682/` | the 2H2:O2:7Ar gate case on `detonationFluid` (Kurganov flux, vanLeer, Courant 0.1), `constant/foam/` holds the converted Burke 2012 mechanism | B5 |
 | `mechanism/` | `Burke2012.yaml` (Cantera format) with SDToolbox's licence | SDToolbox data directory |
 | `skuld2/` | the campaign TOML (`postdeploy-znd`, `p0-znd`), the run-card schema (`schema/run.toml`), the `znd-1d` case template, the pod telemetry contract (`odin.rs`) and in-pod supervisor (`supervisor.rs`), the run record (`run.rs`) | skuld2, the simulation harness (private repo) |
-| `odin/` | one seat declaration (`seat-kubert.toml`, `[personal]` lines removed) and two pieces of the supervision interface: the child report wake and the steer cap | Odin, the agent harness (public mirror: github.com/colingray3149/odin2) |
+| `skuld2/` (Lab 4) | wavy wall: geometry (`tools/wavy/case.py`), sweep worker (`tools/wavy/queue.py`), non-LLM label checks (`checks.py`), grid study (`gci.py`), shock angles (`shocks.py`); surrogates (`python/wavy/`: data, PhysicsNeMo training, held-out evaluation); case templates `wavy-2d` and `dmr`; Modal runner and queue worker for the plume sweep (`tools/nozzle/`); pod staging behind `cfd launch` (`src/stage.rs`) | skuld2, the simulation harness (private repo) |
+| `odin/` | one seat declaration (`seat-kubert.toml`, refreshed for Lab 4, `[personal]` lines removed) and two pieces of the supervision interface: the child report wake and the steer cap | Odin, the agent harness (public mirror: github.com/colingray3149/odin2) |
 
 ## Running the OpenFOAM part
 

@@ -1,0 +1,51 @@
+FoamFile
+{
+    format      ascii;
+    class       dictionary;
+    object      controlDict;
+}
+
+solver          shockFluid;
+
+startFrom       latestTime;
+startTime       0;
+stopAt          endTime;
+endTime         {{iters}};
+deltaT          1;
+
+writeControl    runTime;
+writeInterval   {{write_interval}};
+purgeWrite      0;
+writeFormat     binary;
+writePrecision  10;
+writeCompression off;
+timeFormat      general;
+timePrecision   8;
+
+runTimeModifiable true;
+
+functions
+{
+    skuld2_stop
+    {
+        type            stopAtFile;
+        libs            ("libutilityFunctionObjects.so");
+        file            "$FOAM_CASE/skuld2_stop";
+        action          writeNow;
+    }
+    skuld2_finish
+    {
+        type            stopAtFile;
+        libs            ("libutilityFunctionObjects.so");
+        file            "$FOAM_CASE/skuld2_finish";
+        action          nextWrite;
+    }
+    #includeFunc wallShearStress(patches=(hub shroud))
+    #includeFunc yPlus
+    #includeFunc MachNo
+    #includeFunc cellMax(fields=(T p))
+    #includeFunc cellMin(fields=(T p))
+    #includeFunc residuals(fields=(rho U e))
+    #includeFunc patchFlowRate(name=massIn, patch=inlet)
+    #includeFunc patchFlowRate(name=massOut, patch=outlet)
+}

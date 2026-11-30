@@ -1,0 +1,28 @@
+FoamFile
+{
+    format      ascii;
+    class       dictionary;
+    object      fvSchemes;
+}
+
+fluxScheme      Kurganov;
+
+ddtSchemes      { default localEuler; }
+gradSchemes     { default Gauss linear; }
+divSchemes
+{
+    default         none;
+    div(phi,k)      bounded Gauss limitedLinear 1;
+    div(phi,omega)  bounded Gauss limitedLinear 1;
+    div(phi,nuTilda) bounded Gauss limitedLinear 1;
+}
+laplacianSchemes { default Gauss linear corrected; }
+interpolationSchemes
+{
+    default         linear;
+    reconstruct(rho) vanAlbada;
+    reconstruct(U)  vanAlbadaV;
+    reconstruct(T)  vanAlbada;
+}
+snGradSchemes   { default corrected; }
+wallDist        { method meshWave; }

@@ -1,0 +1,105 @@
+id = "wavy-2d"
+version = 1
+module = "shockFluid"
+fields = ["p", "T", "U"]
+family = "wavy-leaf"
+description = "Braun et al. 2024 wavy test article in the Purdue LEAF tunnel (Exp. Therm. Fluid Sci. 150, 111021): planar 2-D, a Bezier converging-diverging nozzle to Mach ~2 followed by three waves on the lower wall (hub) under a flat upper wall (shroud), digitised from Braun's thesis Fig. 4.1 (constant/hub-thesis.csv). Steady RANS (kOmegaSST or SpalartAllmaras) on shockFluid with local time stepping, wall-resolved (2.5 um first cell, y+ ~ 1), isothermal walls (Tw), eddyDiffusivity heat flux (Prt 0.85), total-condition inlet and a non-reflecting outlet relaxing to the back pressure. The waves are scaled about the smooth mean contour per wave (a1-a3) and stretched streamwise (lam); the nozzle up to z = 0.33 m is fixed. Started from a quasi-1D isentropic field (system/wavy.py). Domain and decisions: skuld2-eggs experiments/wavy-wall."
+mesh = [["python3", "-I", "system/wavy.py", "mesh"], ["blockMesh"], ["python3", "-I", "system/wavy.py", "init"]]
+end_time = "iters"
+
+[params.a1]                            # amplitude scale of wave 1 about the mean contour
+kind = "float"
+lo = 0.0
+hi = 2.0
+default = 1.0
+
+[params.a2]
+kind = "float"
+lo = 0.0
+hi = 2.0
+default = 1.0
+
+[params.a3]
+kind = "float"
+lo = 0.0
+hi = 2.0
+default = 1.0
+
+[params.lam]                           # streamwise stretch of the wave section about z = 0.33 m
+kind = "float"
+lo = 0.7
+hi = 1.3
+default = 1.0
+
+[params.p0]                            # inlet total pressure (LEAF: 2 bar)
+kind = "float"
+lo = 1.0e5
+hi = 6.0e5
+default = 2.0e5
+unit = "Pa"
+
+[params.T0]
+kind = "float"
+lo = 250.0
+hi = 400.0
+default = 290.0
+unit = "K"
+
+[params.Tw]                            # wall temperature: a ~10 s blowdown over a room-temperature aluminium article
+kind = "float"
+lo = 200.0
+hi = 600.0
+default = 290.0
+unit = "K"
+
+[params.pb]                            # back pressure (LEAF test section: 16 kPa)
+kind = "float"
+lo = 5.0e3
+hi = 6.0e4
+default = 16.0e3
+unit = "Pa"
+
+[params.tu]                            # inflow turbulence intensity (hot wire: 4-6%)
+kind = "float"
+lo = 0.001
+hi = 0.2
+default = 0.05
+
+[params.model]
+kind = "choice"
+values = ["SST", "SA"]
+default = "SST"
+
+[params.level]                         # resolution: core and streamwise cells scale with it; the wall cell stays 2.5 um
+kind = "float"
+lo = 0.25
+hi = 3.0
+default = 0.5
+
+[params.iters]                         # local-time-step iterations
+kind = "int"
+lo = 100
+hi = 200000
+default = 30000
+
+[params.n_writes]
+kind = "int"
+lo = 1
+hi = 100
+default = 10
+
+[params.max_co]
+kind = "float"
+lo = 0.05
+hi = 0.9
+default = 0.5
+
+[derived]
+write_interval = "iters / n_writes"
+turb_model = "if(model == \"SA\", \"SpalartAllmaras\", \"kOmegaSST\")"
+mu0 = "1.458e-6 * T0^1.5 / (T0 + 110.4)"
+nutilda_in = "5.0 * mu0 * 287.05 * T0 / p0"     # 5 nu at the inlet: fully turbulent SA inflow (Spalart and Rumsey 2007)
+
+[resolution]
+dx_min_m = "2.5e-4 / level"
+amr_levels = "0"

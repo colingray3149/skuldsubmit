@@ -10,6 +10,11 @@
   component with two working input/output examples and one failure, each with its evidence figure
 - **Agent design:** [`diagrams/lab4_agent_design.svg`](diagrams/lab4_agent_design.svg) (`make_lab4_diagram.py`)
 - **Running log:** [`LOG.md`](LOG.md)
+- **Code (Lab 4 excerpts):** [`code/skuld2/`](code/skuld2/) (wavy-wall sweep, checks, surrogates, Modal runner, pod staging; see `code/README.md`)
+
+**Where the commits are.** This repo is the public, allowlisted extract. The work itself is committed in three private
+repos; commits from 2026-11-17 to 2026-11-30: **skuld2** (simulation harness) 49, **skuld2-eggs** (run records,
+experiment logs, lessons) 69, **Odin** (agent harness) 491. Access for course staff on request.
 
 ![agent design](diagrams/lab4_agent_design.png)
 

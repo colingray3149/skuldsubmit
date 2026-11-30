@@ -1,0 +1,37 @@
+FoamFile
+{
+    format      ascii;
+    class       dictionary;
+    location    "constant";
+    object      physicalProperties;
+}
+
+thermoType
+{
+    type            hePsiThermo;
+    mixture         pureMixture;
+    transport       const;
+    thermo          hConst;
+    equationOfState perfectGas;
+    specie          specie;
+    energy          sensibleInternalEnergy;
+}
+
+// Normalised gas (tutorial): R = 8314.47/11640.3 = 1/1.4, Cp 2.5, so gamma 1.4 and c = 1 at T = 1.
+mixture
+{
+    specie
+    {
+        molWeight       11640.3;
+    }
+    thermodynamics
+    {
+        Cp              2.5;
+        hf              0;
+    }
+    transport
+    {
+        mu              0;
+        Pr              1;
+    }
+}

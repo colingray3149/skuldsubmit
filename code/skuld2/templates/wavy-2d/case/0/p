@@ -1,0 +1,49 @@
+FoamFile
+{
+    format      ascii;
+    class       volScalarField;
+    object      p;
+}
+
+dimensions      [pressure];
+
+internalField   uniform {{pb}};
+
+boundaryField
+{
+    inlet
+    {
+        type            totalPressure;
+        p0              uniform {{p0}};
+        psi             psi;
+        rho             none;
+        gamma           1.4;
+        value           uniform {{p0}};
+    }
+    outlet
+    {
+        type            waveTransmissive;
+        field           p;
+        psi             psi;
+        gamma           1.4;
+        fieldInf        {{pb}};
+        lInf            0.05;
+        value           uniform {{pb}};
+    }
+    hub
+    {
+        type            zeroGradient;
+    }
+    shroud
+    {
+        type            zeroGradient;
+    }
+    body
+    {
+        type            zeroGradient;
+    }
+    frontAndBack
+    {
+        type            empty;
+    }
+}

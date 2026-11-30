@@ -1,0 +1,46 @@
+FoamFile
+{
+    format      ascii;
+    class       volScalarField;
+    object      T;
+}
+
+dimensions      [temperature];
+
+internalField   uniform {{T0}};
+
+boundaryField
+{
+    inlet
+    {
+        type            totalTemperature;
+        T0              uniform {{T0}};
+        gamma           1.4;
+        value           uniform {{T0}};
+    }
+    outlet
+    {
+        type            inletOutlet;
+        inletValue      uniform {{T0}};
+        value           uniform {{T0}};
+    }
+    hub
+    {
+        type            fixedValue;
+        value           uniform {{Tw}};
+    }
+    shroud
+    {
+        type            fixedValue;
+        value           uniform {{Tw}};
+    }
+    body
+    {
+        type            fixedValue;
+        value           uniform {{Tw}};
+    }
+    frontAndBack
+    {
+        type            empty;
+    }
+}

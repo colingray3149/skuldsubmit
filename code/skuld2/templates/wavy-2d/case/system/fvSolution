@@ -1,0 +1,21 @@
+FoamFile
+{
+    format      ascii;
+    class       dictionary;
+    object      fvSolution;
+}
+
+solvers
+{
+    "(rho|rhoU|rhoE).*" { solver diagonal; }
+    // U and e are implicit in diffusion only: symmetric matrices (smoothSolver/GaussSeidel stalls on e here)
+    "(U|e).*"       { solver PCG; preconditioner DIC; tolerance 1e-10; relTol 0.1; }
+    "(k|omega|nuTilda).*" { solver PBiCGStab; preconditioner DILU; tolerance 1e-10; relTol 0.1; }
+}
+
+PIMPLE
+{
+    maxCo           {{max_co}};
+    // the default 0.02 caps the local step's growth below the 15% wall-normal mesh growth: the core crawls
+    rDeltaTSmoothingCoeff 0.05;
+}

@@ -1,0 +1,45 @@
+FoamFile
+{
+    format      ascii;
+    class       volScalarField;
+    object      k;
+}
+
+dimensions      [turbulentKineticEnergy];
+
+internalField   uniform 1e-3;
+
+boundaryField
+{
+    inlet
+    {
+        type            turbulentIntensityKineticEnergyInlet;
+        intensity       {{tu}};
+        value           uniform 1e-3;
+    }
+    outlet
+    {
+        type            inletOutlet;
+        inletValue      uniform 1e-3;
+        value           uniform 1e-3;
+    }
+    hub
+    {
+        type            fixedValue;
+        value           uniform 1e-10;
+    }
+    shroud
+    {
+        type            fixedValue;
+        value           uniform 1e-10;
+    }
+    body
+    {
+        type            fixedValue;
+        value           uniform 1e-10;
+    }
+    frontAndBack
+    {
+        type            empty;
+    }
+}

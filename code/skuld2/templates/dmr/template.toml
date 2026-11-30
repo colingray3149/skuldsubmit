@@ -1,0 +1,84 @@
+id = "dmr"
+version = 1
+module = "shockFluid"
+fields = ["p", "T", "U"]
+family = "canonical-dmr"
+description = "Double Mach reflection (Woodward and Colella 1984, set up per Kemm 2014): Mach 10 shock at 60 deg to a reflecting wall that starts at x = 1/6, domain [0,4] x [0,height], gamma 1.4 normalised gas; the post-shock gas fills the half-space behind the shock line through (1/6, 0)"
+mesh = [["blockMesh"]]
+end_time = "end_time"
+
+[params.cells_per_unit]                # 1/dx: 120 and 240 are the B5(d) grids, 480 the GCI third
+kind = "int"
+lo = 60
+hi = 480
+default = 120
+
+[params.height]                        # 2 per Kemm's recommendation (W&C used 1); the top is transmissive
+kind = "float"
+lo = 1.0
+hi = 2.0
+default = 2.0
+
+[params.end_time]
+kind = "float"
+lo = 0.01
+hi = 0.3
+default = 0.2
+
+[params.n_writes]
+kind = "int"
+lo = 1
+hi = 200
+default = 10
+
+[params.max_co]
+kind = "float"
+lo = 0.05
+hi = 0.9
+default = 0.2
+
+[params.flux_scheme]
+kind = "choice"
+values = ["Kurganov", "Tadmor"]
+default = "Kurganov"
+
+[derived]
+dx = "1.0 / cells_per_unit"
+x_wall = "1.0 / 6.0"                   # the reflecting wall starts here; the shock foot is here at t = 0
+nx_inflow = "round(cells_per_unit / 6.0)"
+nx_wall = "round(cells_per_unit * (4.0 - 1.0 / 6.0))"
+ny = "round(cells_per_unit * height)"
+# States (gas: R = 1/1.4, so T = 1.4 p / rho). Pre-shock rho 1.4, p 1, at rest.
+# Post-shock (Mach 10): rho 8, p 116.5, |U| 8.25 normal to the shock, i.e. along (cos 30, -sin 30).
+p_post = "116.5"
+T_post = "1.4 * 116.5 / 8.0"
+Ux_post = "8.25 * math::cos(math::acos(-1.0) / 6.0)"
+Uy_post = "-8.25 * math::sin(math::acos(-1.0) / 6.0)"
+# Half-space behind the shock as a long, wide cylinder whose axis is the shock normal (sin 60, -cos 60)
+# and whose end cap lies on the shock line through (x_wall, 0).
+cyl_x2 = "1.0 / 6.0"
+cyl_x1 = "1.0 / 6.0 - 100.0 * math::sin(math::acos(-1.0) / 3.0)"
+cyl_y1 = "100.0 * math::cos(math::acos(-1.0) / 3.0)"
+write_interval = "end_time / n_writes"
+delta_t0 = "1e-5 / cells_per_unit"
+
+[resolution]
+dx_min_m = "dx"
+amr_levels = "0"
+
+# Normalized shock canonical; field values are dimensionless.
+[export]
+layout = "mesh"
+times = "all"
+access = "restricted"
+channels = [
+    { field = "p", unit = "1", transform = "log" },
+    { field = "T", unit = "1", transform = "none" },
+    { field = "U", component = 0, unit = "1", transform = "none" },
+    { field = "U", component = 1, unit = "1", transform = "none" },
+]
+
+[[validation]]
+id = "E-8"
+metric = "dmr_triple_point"
+tolerance = { gci_band = 1.0 }

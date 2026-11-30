@@ -1,0 +1,44 @@
+FoamFile
+{
+    format      ascii;
+    class       volScalarField;
+    object      nuTilda;
+}
+
+dimensions      [kinematicViscosity];
+
+internalField   uniform {{nutilda_in}};
+
+boundaryField
+{
+    inlet
+    {
+        type            fixedValue;
+        value           uniform {{nutilda_in}};
+    }
+    outlet
+    {
+        type            inletOutlet;
+        inletValue      uniform {{nutilda_in}};
+        value           uniform {{nutilda_in}};
+    }
+    hub
+    {
+        type            fixedValue;
+        value           uniform 0;
+    }
+    shroud
+    {
+        type            fixedValue;
+        value           uniform 0;
+    }
+    body
+    {
+        type            fixedValue;
+        value           uniform 0;
+    }
+    frontAndBack
+    {
+        type            empty;
+    }
+}

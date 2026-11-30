@@ -1,0 +1,15 @@
+FoamFile
+{
+    format      ascii;
+    class       dictionary;
+    object      thermophysicalTransport;
+}
+
+// eddyDiffusivity: turbulent heat flux kappa_eff grad T with kappa_eff = kappa + Cp alphat. The default for shockFluid,
+// unityLewisEddyDiffusivity, diffuses internal energy with alphat, i.e. Cv instead of Cp: an effective Prt of 1.4 x
+// Prt that drove boundary-layer total temperature 16% above the reservoir (lessons/2026-11-20-shockfluid-steady-rans.md).
+RAS
+{
+    model           eddyDiffusivity;
+    Prt             0.85;
+}

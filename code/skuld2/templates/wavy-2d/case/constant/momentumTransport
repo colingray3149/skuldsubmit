@@ -1,0 +1,14 @@
+FoamFile
+{
+    format      ascii;
+    class       dictionary;
+    object      momentumTransport;
+}
+
+simulationType  RAS;
+
+RAS
+{
+    model           {{turb_model}};
+    turbulence      on;
+}
