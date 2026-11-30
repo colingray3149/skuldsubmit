@@ -1,4 +1,35 @@
-# skuldsubmit: agents that propose, run, check and record detonation simulations
+# skuldsubmit: agents that generate, check and learn from CFD
+
+**AM/ME/CE 295 (Agentic AI in Scientific Discovery), Lab Report 4, weeks 7-8: an integrated, end-to-end run.** Colin Gray.
+
+> AI disclosure: built and run with AI throughout (models and harness listed in the report's disclosure); this
+> report, deck and README update were drafted by Claude Opus 5.5 (Claude Code) from the run records, and checked by Colin.
+
+- **Report:** [`report/Lab_Report_4_-_Colin_Gray.pdf`](report/Lab_Report_4_-_Colin_Gray.pdf) (also `.docx`)
+- **Demo deck:** [`slides/Lab4_demo_Colin_Gray.pdf`](slides/Lab4_demo_Colin_Gray.pdf) (also `.pptx`): one slide per
+  component with two working input/output examples and one failure, each with its evidence figure
+- **Agent design:** [`diagrams/lab4_agent_design.svg`](diagrams/lab4_agent_design.svg) (`make_lab4_diagram.py`)
+- **Running log:** [`LOG.md`](LOG.md)
+
+![agent design](diagrams/lab4_agent_design.png)
+
+## Lab 4 results (Braun et al. 2024 Mach-2 wavy wall, round 1, 20-22 Nov 2026)
+
+| What | Result | Figure |
+|---|---|---|
+| Reproduction: hub-wall P0/P vs 26 Scanivalve taps | 7.0 % median (SST), 7.5 % (SA); Braun's own RANS 5.5 % | `figures/lab4/wall-p0p-sst-sa-vs-braun.png` |
+| Shock angles vs shadowgraph (compression / separation / reflection) | 36.1° / 26.0° / 34.6° vs 34.6° / 26.7° / 39.1° | `figures/lab4/shock-angles.png` |
+| Sweep | 128 three-wave geometries + 64 four-to-seven-wave cases; 197 solver records, 73.6 h on mini, pc (and Modal for the plume set) | |
+| Surrogates, three-wave held out (12) | GeoTransolver 0.70 % hub-p error; 31/31 bubbles, none false | `figures/lab4/surrogate-heldout-parity-full.png` |
+| Out-of-family failure and repair | 35.0 % Mach error on a five-wave wall → 3.8 % with 12 targeted cases | `figures/lab4/family-curve-all-families-N48.png` |
+| Design screen → fresh CFD | 10,240 walls in 67 s; seven-wave max pick 61.0 % predicted, 61.8 % in fresh CFD | `figures/lab4/design-search-3to7-waves-verified.png` |
+| Disagreement rule | the design two models split on: RANS 20.3 % vs 13.2 / 20.3 % | `figures/lab4/design-search-verified.png` |
+| Rejected by the label check | apparent minimum: separation spread 0.088 z/L vs 0.003 rule | |
+| Resolution limit | double Mach reflection at 360-480 cells/unit (Run00019-24): DIVERGED (SIGFPE) | |
+
+---
+
+# Lab Report 3 (weeks 5-6)
 
 **AM/ME/CE 295 (Agentic AI in Scientific Discovery), Lab Report 3, weeks 5-6.** Colin Gray.
 

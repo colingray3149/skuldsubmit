@@ -1,3 +1,29 @@
+# Running log: weeks 7-8 (2026-11-18 to 2026-11-30)
+
+## to 2026-11-18 (v2 retrains 11-20): plume surrogates
+- 146 cold-gas nozzle cases on mini, pc and Modal CPUs (one Nix OpenFOAM closure, about $23 of Modal); FNO,
+  Transolver and DoMINO; Transolver puts the Mach disk within 2.6 % of the NASA experiment.
+- Label audit: far-field windows not converged in a third of cases; kept and flagged.
+
+## 2026-11-20 / 22: Braun wavy wall, round 1
+- Sinmara's research pods: sourced literature report (SA beside SST; GeoTransolver Rotor37 recipe) and five papers.
+- Reproduction within 7.0 % of 26 taps; grid study at three levels; geometry registered to 0.09 mm.
+- 128-case sweep (mini 2 workers forward, pc 1 reverse, slots handed over by after-sweep.sh), 64 multi-wave cases.
+- Six surrogates; family learning curves; two design loops verified in fresh CFD.
+- First Odin pod case (Run00017, launched by Kubert); lessons written for every fix (eggs `lessons/2026-11-2*`).
+
+## 2026-11-23: shown to Braun; Odin revamp
+- Status talk to Prof. Braun and Luke Nicol; Braun asked for the slides and offered rotating-detonation data.
+- One-call `cfd launch` (no approval tap, no hand-copied manifest); Kubert checks each pod on a timer; run
+  events (started / finished / failed / stalled) wake it.
+
+## 2026-11-24: Odin pods
+- Run00018-24 as Odin pods on mini; Kubert's timed checks logged; double Mach reflection at 360-480 cells/unit
+  diverges (SIGFPE): recorded as an input the system cannot handle yet.
+
+## 2026-11-30: Lab Report 4
+- Report, demo deck and agent design diagram (this commit).
+
 # Running log: weeks 5-6 (2026-11-02 to 2026-11-17)
 
 Dates are UTC. Sources: the project's work briefs and their STATUS sections, `data/runs/RUNS.tsv`, the eggs ledger,
